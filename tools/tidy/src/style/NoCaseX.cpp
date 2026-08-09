@@ -8,7 +8,7 @@ using namespace slang;
 using namespace slang::ast;
 
 namespace no_case_x {
-struct MainVisitor : public TidyVisitor, ASTVisitor<MainVisitor, VisitFlags::AllCanonical> {
+struct MainVisitor : public TidyVisitor, ASTVisitor<MainVisitor, VisitFlags::StatementsCanonical> {
     explicit MainVisitor(Diagnostics& diagnostics) : TidyVisitor(diagnostics) {}
 
     void handle(const CaseStatement& stmt) {
@@ -29,7 +29,8 @@ using namespace no_case_x;
 
 class NoCaseX : public TidyCheck {
 public:
-    explicit NoCaseX(TidyKind kind, std::optional<slang::DiagnosticSeverity> severity) :
+    [[maybe_unused]] explicit NoCaseX(TidyKind kind,
+                                      std::optional<slang::DiagnosticSeverity> severity) :
         TidyCheck(kind, severity) {}
 
     bool check(const RootSymbol& root, const slang::analysis::AnalysisManager&) override {
